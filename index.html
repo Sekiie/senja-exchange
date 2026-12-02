@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Senja Exchange</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), a.btn { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #faf6ef;
+        --bg2: #f3ecdf;
+        --surface: #ffffff;
+        --surface2: #f7f1e6;
+        --ink: #251631;
+        --ink2: #4c3a5c;
+        --muted: #7a6a88;
+        --line: #e8dcc8;
+        --line2: #ddd0f0;
+        --coral: #e4572e;
+        --coral-ink: #c7431f;
+        --amber: #eda12c;
+        --amber-soft: #fdf0da;
+        --teal: #0e9f87;
+        --teal-soft: #e2f5f0;
+        --plum: #5b2a86;
+        --danger: #cf3a3a;
+        --shadow: 0 18px 40px -18px rgba(59, 26, 84, .25);
+        --sunset: linear-gradient(92deg, #f6b73c 0%, #ef7d3c 45%, #e4572e 75%, #c2437e 100%);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #130a1e;
+          --bg2: #180d28;
+          --surface: #1e1330;
+          --surface2: #271a3d;
+          --ink: #f5eefc;
+          --ink2: #d9cbe9;
+          --muted: #a892bd;
+          --line: #372350;
+          --line2: #452c66;
+          --coral: #ff7a4d;
+          --coral-ink: #ff9a76;
+          --amber: #f5b84d;
+          --amber-soft: #3a2a10;
+          --teal: #2fd3b5;
+          --teal-soft: #0f2f2a;
+          --plum: #c99bf5;
+          --danger: #ff7a7a;
+          --shadow: 0 18px 40px -18px rgba(0, 0, 0, .6);
+        }
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+      a { color: var(--coral-ink); }
+      :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
+
+      /* ---------- header ---------- */
+      .sunline { height: 5px; background: var(--sunset); }
+      header.topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in {
+        max-width: 1180px; margin: 0 auto; padding: .55rem 1rem;
+        display: flex; align-items: center; gap: .9rem; flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.06rem; letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
+      .brand svg { display: block; }
+      nav.mainnav { display: flex; gap: .25rem; margin-left: .5rem; flex-wrap: wrap; }
+      nav.mainnav a {
+        color: var(--ink2); text-decoration: none; font-weight: 600; font-size: .92rem;
+        padding: .45rem .7rem; border-radius: 999px; display: inline-flex; align-items: center;
+      }
+      nav.mainnav a:hover { background: var(--surface2); color: var(--ink); }
+      .topbar-right { margin-left: auto; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+      .netchip {
+        display: inline-flex; align-items: center; gap: .45rem;
+        border: 1px solid var(--line2); background: var(--surface);
+        border-radius: 999px; padding: .35rem .75rem; font-size: .83rem; font-weight: 700;
+      }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex: none; }
+      .walletchip {
+        display: inline-flex; align-items: center; gap: .45rem;
+        background: var(--ink); color: var(--bg);
+        border-radius: 999px; padding: .4rem .8rem; font-size: .83rem; font-weight: 700; border: 0; cursor: pointer;
+      }
+
+      /* ---------- layout ---------- */
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1rem 3rem; }
+      .hero { padding: 1.6rem 0 .4rem; max-width: 46rem; }
+      .hero h1 { font-size: clamp(1.7rem, 4.5vw, 2.5rem); line-height: 1.12; margin: 0 0 .5rem; letter-spacing: -.02em; font-weight: 800; }
+      .hero h1 .dusk { color: var(--coral); }
+      .hero p { margin: 0; color: var(--ink2); font-size: 1.02rem; max-width: 38rem; }
+      .chips { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: .9rem; }
+      .chip {
+        font-size: .78rem; font-weight: 700; letter-spacing: .02em;
+        border: 1px solid var(--line2); background: var(--surface);
+        padding: .3rem .65rem; border-radius: 999px; color: var(--ink2);
+        display: inline-flex; align-items: center; min-height: 2rem;
+      }
+      .chip.hot { background: var(--amber-soft); border-color: var(--amber); color: var(--ink); }
+      .grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.1rem; align-items: start; margin-top: 1.4rem; }
+      @media (max-width: 920px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+      .stack { display: grid; gap: 1.1rem; }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 20px; box-shadow: var(--shadow); padding: 1.15rem;
+      }
+      .card h2 { margin: 0; font-size: 1.08rem; letter-spacing: -.01em; }
+      .card .sub { color: var(--muted); font-size: .86rem; margin: .2rem 0 0; }
+      .cardhead { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+      .tag {
+        font-size: .7rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+        padding: .28rem .55rem; border-radius: 999px; background: var(--teal-soft); color: var(--teal);
+        display: inline-flex; align-items: center; min-height: 1.6rem; white-space: nowrap;
+      }
+      .tag.coral { background: var(--amber-soft); color: var(--coral-ink); }
+
+      /* ---------- trade card ---------- */
+      .tabs { display: flex; gap: .3rem; background: var(--surface2); border: 1px solid var(--line); padding: .3rem; border-radius: 999px; width: fit-content; max-width: 100%; flex-wrap: wrap; }
+      .tabs button {
+        border: 0; background: transparent; color: var(--ink2); font: inherit; font-weight: 700; font-size: .9rem;
+        padding: .42rem .95rem; border-radius: 999px; cursor: pointer;
+      }
+      .tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+      .tabpanel { margin-top: 1rem; }
+      .field {
+        background: var(--surface2); border: 1px solid var(--line); border-radius: 16px; padding: .8rem .9rem;
+      }
+      .field label, .flabel { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); letter-spacing: .03em; text-transform: uppercase; margin-bottom: .35rem; }
+      .fieldrow { display: flex; align-items: center; gap: .6rem; }
+      .field input[type="text"], .field input[type="number"] {
+        flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink);
+        font-family: "JetBrains Mono", monospace; font-size: 1.45rem; font-weight: 600; padding: .1rem 0;
+      }
+      .field input:focus { outline: none; }
+      .field:focus-within { border-color: var(--amber); }
+      .balrow { display: flex; justify-content: space-between; align-items: center; margin-top: .45rem; font-size: .8rem; color: var(--muted); flex-wrap: wrap; gap: .4rem; }
+      .maxbtn { border: 0; background: none; color: var(--coral-ink); font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer; padding: .2rem .4rem; min-height: 2rem; }
+      .tokenbtn {
+        display: inline-flex; align-items: center; gap: .5rem; flex: none;
+        background: var(--surface); border: 1px solid var(--line2); border-radius: 999px;
+        padding: .4rem .7rem .4rem .45rem; font: inherit; font-weight: 800; font-size: 1rem; color: var(--ink); cursor: pointer;
+      }
+      .tokenbtn .caret { color: var(--muted); font-size: .75rem; }
+      .tdisc { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 800; color: #fff; flex: none; font-family: "JetBrains Mono", monospace; }
+      .fliprow { display: flex; justify-content: center; margin: -.45rem 0; position: relative; z-index: 2; }
+      .flipbtn {
+        width: 42px; height: 42px; border-radius: 13px; border: 3px solid var(--surface);
+        background: var(--ink); color: var(--bg); font-size: 1.05rem; cursor: pointer; line-height: 1;
+      }
+      .picker { position: relative; }
+      .pickermenu {
+        position: absolute; right: 0; top: calc(100% + .45rem); z-index: 30; width: 250px; max-width: 78vw;
+        background: var(--surface); border: 1px solid var(--line2); border-radius: 14px; box-shadow: var(--shadow); padding: .35rem;
+      }
+      .pickermenu button {
+        display: flex; width: 100%; align-items: center; gap: .6rem; border: 0; background: none; cursor: pointer;
+        padding: .5rem .55rem; border-radius: 10px; font: inherit; color: var(--ink); text-align: left;
+      }
+      .pickermenu button:hover { background: var(--surface2); }
+      .pickermenu .pname { font-weight: 800; }
+      .pickermenu .pfull { color: var(--muted); font-size: .78rem; display: block; }
+      .pickermenu .pbal { margin-left: auto; font-size: .8rem; color: var(--muted); }
+      .quotedetails { margin-top: .9rem; border-top: 1px dashed var(--line2); padding-top: .8rem; display: grid; gap: .4rem; }
+      .qrow { display: flex; justify-content: space-between; gap: 1rem; font-size: .88rem; }
+      .qrow .k { color: var(--muted); }
+      .qrow .v { font-weight: 700; text-align: right; }
+      .qrow .v.warn { color: var(--danger); }
+      .sliprow { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin-top: .9rem; }
+      .sliprow .k { font-size: .82rem; color: var(--muted); font-weight: 700; margin-right: .2rem; }
+      .slipbtn { border: 1px solid var(--line2); background: var(--surface); color: var(--ink2); font: inherit; font-weight: 700; font-size: .83rem; border-radius: 999px; padding: .3rem .7rem; cursor: pointer; }
+      .slipbtn[aria-pressed="true"] { background: var(--amber-soft); border-color: var(--amber); color: var(--ink); }
+      .bigbtn {
+        width: 100%; margin-top: 1rem; border: 0; cursor: pointer; border-radius: 14px;
+        background: var(--coral); color: #fff; font: inherit; font-weight: 800; font-size: 1.02rem; padding: .85rem 1rem;
+      }
+      .bigbtn:hover { background: var(--coral-ink); }
+      .bigbtn:disabled { opacity: .45; cursor: not-allowed; }
+      .bigbtn.ink { background: var(--ink); color: var(--bg); }
+      .receipt { margin-top: 1rem; border: 1px solid var(--teal); background: var(--teal-soft); border-radius: 14px; padding: .85rem .95rem; font-size: .9rem; }
+      .receipt strong { display: block; margin-bottom: .25rem; }
+      .receipt.err { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 9%, var(--surface)); }
+      .modebar {
+        display: flex; gap: .55rem; align-items: flex-start;
+        font-size: .84rem; color: var(--ink2); line-height: 1.45;
+        background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; padding: .6rem .75rem; margin-bottom: .8rem;
+      }
+      .modebar .dot { margin-top: .34rem; }
+      .modebar .dot.off { background: var(--amber); }
+      .wstatus { font-size: .85rem; color: var(--ink2); margin: 0 0 .9rem; }
+      .wstatus:empty { display: none; }
+      .wstatus.err { color: var(--danger); font-weight: 600; }
+      .fineprint { font-size: .78rem; color: var(--muted); margin-top: .7rem; }
+      select.pairsel, input.plain {
+        font: inherit; font-weight: 600; color: var(--ink); background: var(--surface);
+        border: 1px solid var(--line2); border-radius: 10px; padding: .45rem .6rem; max-width: 100%;
+      }
+      .statgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-top: .9rem; }
+      @media (max-width: 520px) { .statgrid { grid-template-columns: 1fr 1fr; } }
+      .stat { background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; padding: .6rem .7rem; }
+      .stat .sk { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+      .stat .sv { font-weight: 800; font-size: 1.02rem; margin-top: .15rem; }
+
+      /* ---------- mission / progress ---------- */
+      .bignum { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+      .meter { height: 12px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--line); overflow: hidden; margin-top: .6rem; }
+      .meter > div { height: 100%; background: var(--sunset); border-radius: 999px; width: 0; transition: width 1s ease; }
+      @media (prefers-reduced-motion: reduce) { .meter > div { transition: none; } html { scroll-behavior: auto; } }
+      .steps { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .65rem; }
+      .steps li { display: flex; gap: .7rem; align-items: flex-start; }
+      .stepn {
+        width: 28px; height: 28px; border-radius: 50%; flex: none; margin-top: .1rem;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--surface2); border: 1px solid var(--line2); font-weight: 800; font-size: .85rem;
+      }
+      .steps li.done .stepn { background: var(--teal); border-color: var(--teal); color: #fff; }
+      .steps .st { font-weight: 700; }
+      .steps .sd { color: var(--muted); font-size: .86rem; }
+      textarea.postbox {
+        width: 100%; font: inherit; font-size: .9rem; color: var(--ink);
+        background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; resize: vertical; min-height: 7.2rem; margin-top: .8rem;
+      }
+      .btnrow { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .7rem; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+        border-radius: 11px; font: inherit; font-weight: 800; font-size: .9rem; padding: .55rem .95rem;
+        cursor: pointer; text-decoration: none; border: 1px solid var(--line2); background: var(--surface); color: var(--ink);
+      }
+      .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .btn.coralb { background: var(--coral); border-color: var(--coral); color: #fff; }
+      .copied { color: var(--teal); font-weight: 700; font-size: .83rem; align-self: center; }
+
+      /* ---------- tables / sections ---------- */
+      section.block { margin-top: 2.2rem; }
+      section.block > h2 { font-size: 1.35rem; letter-spacing: -.01em; margin: 0 0 .3rem; }
+      section.block > p.lede { color: var(--ink2); margin: 0 0 1rem; max-width: 44rem; }
+      table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+      th { text-align: left; font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: .6rem .7rem; border-bottom: 1px solid var(--line2); }
+      td { padding: .7rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+      tr:last-child td { border-bottom: 0; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      .paircell { display: flex; align-items: center; gap: .55rem; font-weight: 800; }
+      .paircell .tdisc { width: 26px; height: 26px; font-size: .68rem; }
+      .paircell .tdisc.second { margin-left: -14px; border: 2px solid var(--surface); }
+      tr.you td { background: var(--amber-soft); font-weight: 700; }
+      .youchip { font-size: .68rem; font-weight: 800; background: var(--teal); color: #fff; border-radius: 999px; padding: .14rem .5rem; margin-left: .45rem; letter-spacing: .04em; }
+      .gaprow td { text-align: center; color: var(--muted); letter-spacing: .35em; padding: .3rem; border-bottom: 1px solid var(--line); }
+      @media (max-width: 640px) {
+        table.resp thead { display: none; }
+        table.resp tr { display: block; border-bottom: 1px solid var(--line); padding: .45rem 0; }
+        table.resp td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border: 0; padding: .3rem .2rem; text-align: right; }
+        table.resp td::before { content: attr(data-l); font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; text-align: left; }
+        table.resp td.paircell { justify-content: flex-start; }
+        table.resp td.paircell::before { content: none; }
+        table.resp .gaprow td { justify-content: center; }
+        table.resp .gaprow td::before { content: none; }
+      }
+      .convert {
+        margin-top: 2.2rem; border-radius: 20px; padding: 1.4rem 1.2rem; color: #fff;
+        background: linear-gradient(120deg, #2a1542, #57235c 55%, #93355c);
+        display: grid; gap: .4rem;
+      }
+      .convert h2 { margin: 0; font-size: 1.3rem; letter-spacing: -.01em; }
+      .convert p { margin: 0; color: #e9dcf5; max-width: 42rem; font-size: .95rem; }
+      .convert .flow { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; margin-top: .6rem; font-family: "JetBrains Mono", monospace; font-weight: 700; }
+      .convert .flow .arr { opacity: .7; }
+      .convert .pill { border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: .35rem .8rem; background: rgba(255,255,255,.08); }
+      footer { margin-top: 2.4rem; border-top: 1px solid var(--line); padding-top: 1.1rem; color: var(--muted); font-size: .83rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-between; }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="sunline" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="brand" href="#top" aria-label="Senja Exchange home">
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="14" r="6.5" fill="#eda12c"/><path d="M2 20.5h22" stroke="#e4572e" stroke-width="2.6" stroke-linecap="round"/><path d="M5 24h16" stroke="#c2437e" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg>
+          Senja&nbsp;Exchange
+        </a>
+        <nav class="mainnav" aria-label="Exchange">
+          <a href="#trade">Swap</a>
+          <a href="#pools">Pools</a>
+          <a href="#leaderboard">Leaderboard</a>
+          <a href="#mission">Builder Mission</a>
+        </nav>
+        <div class="topbar-right">
+          <span class="netchip"><span class="dot" aria-hidden="true"></span>GIWA Testnet</span>
+          <button class="walletchip mono" id="walletChip" type="button" title="Connect your wallet to trade on-chain">Connect wallet</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap" id="top">
+      <div class="hero">
+        <h1>Trade at <span class="dusk">dusk</span>, on Ammora rails.</h1>
+        <p>Senja Exchange is a DEX front-end built with the Ammora SDK on the GIWA testnet — swap ETH ⇄ tAMM for real on-chain from your own wallet, with liquidity and staking views in one calm interface, built for the Ammora Builder Mission.</p>
+        <div class="chips">
+          <span class="chip">Built with the Ammora SDK</span>
+          <span class="chip">GIWA testnet</span>
+          <span class="chip hot">Builder Mission · Bonus draw: $tAMM + SBT</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- ============ TRADE CARD ============ -->
+        <div class="card" id="trade">
+          <div class="cardhead">
+            <div>
+              <h2>Exchange</h2>
+              <p class="sub">ETH ⇄ tAMM trades execute on-chain on GIWA Sepolia through Ammora's native router. USDC pairs run as a local demo.</p>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Trade modes">
+              <button role="tab" id="tab-swap" aria-selected="true" aria-controls="panel-swap" type="button">Swap</button>
+              <button role="tab" id="tab-liq" aria-selected="false" aria-controls="panel-liq" type="button">Liquidity</button>
+              <button role="tab" id="tab-stake" aria-selected="false" aria-controls="panel-stake" type="button">Stake</button>
+            </div>
+          </div>
+
+          <!-- SWAP PANEL -->
+          <div class="tabpanel" id="panel-swap" role="tabpanel" aria-labelledby="tab-swap">
+            <div class="modebar"><span class="dot" id="modeDot" aria-hidden="true"></span><span id="modeText">Checking the live Ammora pool…</span></div>
+            <p class="wstatus" id="walletStatus" role="status"></p>
+            <div class="field">
+              <label for="fromAmt">You pay</label>
+              <div class="fieldrow">
+                <input type="text" inputmode="decimal" id="fromAmt" value="1" autocomplete="off" aria-label="Amount you pay" />
+                <div class="picker">
+                  <button class="tokenbtn" id="fromTokenBtn" type="button" aria-haspopup="listbox" aria-expanded="false"></button>
+                  <div class="pickermenu" id="fromMenu" role="listbox" hidden></div>
+                </div>
+              </div>
+              <div class="balrow"><span>Balance: <span class="mono" id="fromBal">—</span></span><button class="maxbtn" id="fromMax" type="button">MAX</button></div>
+            </div>
+
+            <div class="fliprow"><button class="flipbtn" id="flipBtn" type="button" aria-label="Flip tokens">⇅</button></div>
+
+            <div class="field">
+              <label for="toAmt">You receive (estimated)</label>
+              <div class="fieldrow">
+                <input type="text" inputmode="decimal" id="toAmt" autocomplete="off" aria-label="Amount you receive" />
+                <div class="picker">
+                  <button class="tokenbtn" id="toTokenBtn" type="button" aria-haspopup="listbox" aria-expanded="false"></button>
+                  <div class="pickermenu" id="toMenu" role="listbox" hidden></div>
+                </div>
+              </div>
+              <div class="balrow"><span>Balance: <span class="mono" id="toBal">—</span></span></div>
+            </div>
+
+            <div class="sliprow" role="group" aria-label="Slippage tolerance">
+              <span class="k">Slippage</span>
+              <button class="slipbtn" type="button" data-slip="0.1" aria-pressed="false">0.1%</button>
+              <button class="slipbtn" type="button" data-slip="0.5" aria-pressed="true">0.5%</button>
+              <button class="slipbtn" type="button" data-slip="1" aria-pressed="false">1.0%</button>
+            </div>
+
+            <div class="quotedetails" id="quoteDetails" aria-live="polite"></div>
+
+            <button class="bigbtn" id="swapBtn" type="button">Review swap</button>
+            <div class="receipt" id="swapReceipt" hidden></div>
+            <p class="fineprint">ETH ⇄ tAMM: quotes are read live from the Ammora pool (<span class="mono">0x1EF9…BCf8</span>) and fills are real transactions through Ammora's native router (<span class="mono">0x4FC9…C496</span>), signed in your wallet — Senja never holds keys. Selling tAMM first asks your wallet to approve the exact amount for the router. Pairs with USDC are a local demo and never leave your browser.</p>
+          </div>
+
+          <!-- LIQUIDITY PANEL -->
+          <div class="tabpanel" id="panel-liq" role="tabpanel" aria-labelledby="tab-liq" hidden>
+            <div class="field">
+              <label for="liqPair">Pool</label>
+              <select class="pairsel" id="liqPair" style="width:100%">
+                <option value="ETH-TAMM">ETH / tAMM</option>
+                <option value="TAMM-USDC">tAMM / USDC</option>
+                <option value="ETH-USDC">ETH / USDC</option>
+              </select>
+            </div>
+            <div style="height:.7rem"></div>
+            <div class="field">
+              <label for="liqAmtA" id="liqLabelA">Deposit ETH</label>
+              <div class="fieldrow">
+                <input type="text" inputmode="decimal" id="liqAmtA" value="0.5" autocomplete="off" />
+                <span class="mono" id="liqSymA" style="font-weight:800">ETH</span>
+              </div>
+            </div>
+            <div style="height:.7rem"></div>
+            <div class="field">
+              <label for="liqAmtB" id="liqLabelB">Deposit tAMM (matched at pool ratio)</label>
+              <div class="fieldrow">
+                <input type="text" inputmode="decimal" id="liqAmtB" autocomplete="off" />
+                <span class="mono" id="liqSymB" style="font-weight:800">tAMM</span>
+              </div>
+            </div>
+            <div class="statgrid">
+              <div class="stat"><div class="sk">Pool share after</div><div class="sv mono" id="liqShare">—</div></div>
+              <div class="stat"><div class="sk">LP tokens minted</div><div class="sv mono" id="liqLP">—</div></div>
+              <div class="stat"><div class="sk">Pool rate</div><div class="sv mono" id="liqRate">—</div></div>
+            </div>
+            <button class="bigbtn ink" id="liqBtn" type="button">Add liquidity (demo)</button>
+            <div class="receipt" id="liqReceipt" hidden></div>
+          </div>
+
+          <!-- STAKE PANEL -->
+          <div class="tabpanel" id="panel-stake" role="tabpanel" aria-labelledby="tab-stake" hidden>
+            <div class="statgrid" style="margin-top:0">
+              <div class="stat"><div class="sk">Currently staked</div><div class="sv mono" id="stakedNow">18.5 tAMM</div></div>
+              <div class="stat"><div class="sk">Ammora Points</div><div class="sv mono">5,350 AP</div></div>
+              <div class="stat"><div class="sk">Leaderboard rank</div><div class="sv mono">#3,186</div></div>
+            </div>
+            <div style="height:.8rem"></div>
+            <div class="field">
+              <label for="stakeAmt">Stake more tAMM (demo)</label>
+              <div class="fieldrow">
+                <input type="text" inputmode="decimal" id="stakeAmt" value="100" autocomplete="off" />
+                <span class="mono" style="font-weight:800">tAMM</span>
+              </div>
+              <div class="balrow"><span>Demo balance: <span class="mono" id="stakeBal">—</span></span><button class="maxbtn" id="stakeMax" type="button">MAX</button></div>
+            </div>
+            <div class="quotedetails">
+              <div class="qrow"><span class="k">New total staked</span><span class="v mono" id="stakeTotal">—</span></div>
+              <div class="qrow"><span class="k">After mainnet</span><span class="v">tAMM converts to $AMM (planned)</span></div>
+            </div>
+            <button class="bigbtn ink" id="stakeBtn" type="button">Stake (demo)</button>
+            <div class="receipt" id="stakeReceipt" hidden></div>
+            <p class="fineprint">Staked position and AP are your real Ammora figures from 2 Dec 2026; the stake action here is a local demo.</p>
+          </div>
+        </div>
+
+        <!-- ============ ASIDE ============ -->
+        <div class="stack">
+          <div class="card" aria-labelledby="roadH">
+            <div class="cardhead">
+              <h2 id="roadH">Road to Top 1,000</h2>
+              <span class="tag coral">Rewards zone</span>
+            </div>
+            <p class="sub">Your Ammora leaderboard position · snapshot 2 Dec 2026, 19:59 WIB</p>
+            <div style="display:flex;align-items:baseline;gap:.8rem;margin-top:.8rem;flex-wrap:wrap">
+              <span class="bignum mono">#3,186</span>
+              <span style="color:var(--muted);font-weight:700">of the board · <span class="mono" style="color:var(--ink)">5,350 AP</span></span>
+            </div>
+            <div class="meter" role="img" aria-label="Progress: 5,350 of 7,450 AP, the top-10 mark"><div id="apMeter"></div></div>
+            <div class="quotedetails" style="border:0;padding-top:.6rem;margin-top:.2rem">
+              <div class="qrow"><span class="k">Top-10 mark (all tied)</span><span class="v mono">7,450 AP</span></div>
+              <div class="qrow"><span class="k">Gap to that mark</span><span class="v mono">2,100 AP</span></div>
+              <div class="qrow"><span class="k">Reward cutoff</span><span class="v">Top 1,000 receive rewards</span></div>
+              <div class="qrow"><span class="k">Next lever</span><span class="v">Builder Mission, below</span></div>
+            </div>
+            <svg viewBox="0 0 640 218" width="100%" role="img" aria-label="Bar chart of Ammora Points: top 10 participants hold 7,450 AP; you hold 5,350 AP" style="margin-top:.6rem">
+              <g font-family="JetBrains Mono, monospace" font-size="13" fill="var(--muted)">
+                <line x1="70" y1="14" x2="70" y2="168" stroke="var(--line2)"/>
+                <line x1="202.5" y1="14" x2="202.5" y2="168" stroke="var(--line)"/>
+                <line x1="335" y1="14" x2="335" y2="168" stroke="var(--line)"/>
+                <line x1="467.5" y1="14" x2="467.5" y2="168" stroke="var(--line)"/>
+                <line x1="600" y1="14" x2="600" y2="168" stroke="var(--line)"/>
+                <text x="70" y="190" text-anchor="middle">0</text>
+                <text x="202.5" y="190" text-anchor="middle">2,000</text>
+                <text x="335" y="190" text-anchor="middle">4,000</text>
+                <text x="467.5" y="190" text-anchor="middle">6,000</text>
+                <text x="600" y="190" text-anchor="middle">8,000</text>
+                <text x="70" y="212" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Ammora Points (AP)</text>
+              </g>
+              <text x="0" y="52" font-size="13.5" font-weight="700" fill="var(--ink)">Top 10</text>
+              <rect x="70" y="30" width="493.6" height="32" rx="7" fill="var(--plum)" opacity=".85"/>
+              <text x="573" y="52" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="var(--ink)">7,450</text>
+              <text x="0" y="118" font-size="13.5" font-weight="700" fill="var(--ink)">You</text>
+              <rect x="70" y="96" width="354.4" height="32" rx="7" fill="var(--coral)"/>
+              <text x="434" y="118" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="var(--ink)">5,350</text>
+              <text x="70" y="152" font-size="12.5" fill="var(--muted)">2,100 AP behind the top-10 mark</text>
+            </svg>
+          </div>
+
+          <div class="card" aria-labelledby="vaultH">
+            <div class="cardhead">
+              <h2 id="vaultH">GIWA ETH Vault</h2>
+              <span class="tag">Ammora</span>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:.6rem;margin-top:.7rem;flex-wrap:wrap">
+              <span class="bignum mono" style="font-size:1.55rem">4,438.8 ETH</span>
+              <span style="color:var(--muted);font-weight:700">total deposited</span>
+            </div>
+            <div class="meter" role="img" aria-label="Vault progress: 4,438.8 of 8,000 ETH milestone, 55.5 percent"><div id="vaultMeter"></div></div>
+            <div class="quotedetails" style="border:0;padding-top:.6rem;margin-top:.2rem">
+              <div class="qrow"><span class="k">Next milestone</span><span class="v mono">8,000.0 ETH · 55.5%</span></div>
+              <div class="qrow"><span class="k">Vault contract</span><span class="v mono">0x016e…7c4b</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ BUILDER MISSION ============ -->
+      <section class="block" id="mission">
+        <h2>Builder Mission</h2>
+        <p class="lede">“Ship an exchange or launchpad with the Ammora SDK.” This page is the build — here are the three mission steps and everything needed to finish them.</p>
+        <div class="card">
+          <ol class="steps">
+            <li class="done">
+              <span class="stepn" aria-hidden="true">✓</span>
+              <div>
+                <span class="st">Build with the SDK</span>
+                <div class="sd">Senja Exchange — the swap, liquidity, and staking interface above — is built as the Ammora SDK front-end for this mission, and its ETH ⇄ tAMM swap executes real on-chain trades through Ammora's native router on GIWA Sepolia. <strong style="color:var(--teal)">Done: you are looking at it.</strong></div>
+              </div>
+            </li>
+            <li>
+              <span class="stepn" aria-hidden="true">2</span>
+              <div style="flex:1;min-width:min(100%,20rem)">
+                <span class="st">Post it on X</span>
+                <div class="sd">Announcement post, ready to go. Paste this page's link where marked, then post from your X app.</div>
+                <label class="sr" for="postText">Draft X post</label>
+                <textarea class="postbox" id="postText">Just shipped Senja Exchange — a dusk-themed DEX built with the Ammora SDK on the GIWA testnet. 🌅
+
+Swap, liquidity pools &amp; tAMM staking in one interface, built for the Ammora Builder Mission.
+
+Try it here: [paste the Senja Exchange link]
+
+$tAMM #Ammora #GIWA</textarea>
+                <div class="btnrow">
+                  <a class="btn coralb" id="postOnX" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Post on X</a>
+                  <button class="btn" id="copyPost" type="button">Copy post text</button>
+                  <span class="copied" id="copyPostMsg" role="status"></span>
+                </div>
+              </div>
+            </li>
+            <li>
+              <span class="stepn" aria-hidden="true">3</span>
+              <div style="flex:1;min-width:min(100%,20rem)">
+                <span class="st">Submit website link for review</span>
+                <div class="sd">In the Ammora app: Mission → Builder mission → <em>Submit your build</em>, paste this page's link, and use this description:</div>
+                <label class="sr" for="submitText">Submission description</label>
+                <textarea class="postbox" id="submitText" style="min-height:5.4rem">Senja Exchange — a dusk-themed DEX front-end built with the Ammora SDK on the GIWA testnet. Features an AMM swap interface with live quote math, a liquidity-pool explorer, and a tAMM staking panel. Submitted for the Builder Mission by 0x01e5…C9C1.</textarea>
+                <div class="btnrow">
+                  <button class="btn primary" id="copySubmit" type="button">Copy submission text</button>
+                  <span class="copied" id="copySubmitMsg" role="status"></span>
+                </div>
+                <p class="fineprint">Reward for an approved build: entry into the bonus draw for <strong>$tAMM + SBT</strong>. The AP from this mission is the next lever on the road to Top 1,000.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ POOLS ============ -->
+      <section class="block" id="pools">
+        <h2>Pools</h2>
+        <p class="lede">ETH / tAMM is the live Ammora pool on GIWA Sepolia — its reserves, spot rate, and fee are read from chain and refresh as trades land. The USDC pools are local demos whose reserves move with the demo trades above.</p>
+        <div class="card" style="padding:.4rem .8rem">
+          <table class="resp" id="poolTable">
+            <thead><tr><th>Pool</th><th class="num">Reserve A</th><th class="num">Reserve B</th><th class="num">Spot rate</th><th class="num">Fee</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ LEADERBOARD ============ -->
+      <section class="block" id="leaderboard">
+        <h2>Leaderboard</h2>
+        <p class="lede">Top of the Ammora board and your position, from your screenshot on 2 Dec 2026. The entire top 10 sits tied at 7,450 AP — the mark to chase.</p>
+        <div class="card" style="padding:.4rem .8rem">
+          <table class="resp">
+            <thead><tr><th>Rank</th><th>Participant</th><th class="num">AP</th></tr></thead>
+            <tbody>
+              <tr><td data-l="Rank" class="mono">01</td><td data-l="Participant" class="mono">0xc75c…e488</td><td data-l="AP" class="num mono">7,450</td></tr>
+              <tr><td data-l="Rank" class="mono">02</td><td data-l="Participant" class="mono">0xeb6a…9b6d</td><td data-l="AP" class="num mono">7,450</td></tr>
+              <tr><td data-l="Rank" class="mono">03</td><td data-l="Participant" class="mono">0x66fb…a4a4</td><td data-l="AP" class="num mono">7,450</td></tr>
+              <tr><td data-l="Rank" class="mono">04</td><td data-l="Participant" class="mono">0x354b…0231</td><td data-l="AP" class="num mono">7,450</td></tr>
+              <tr><td data-l="Rank" class="mono">05</td><td data-l="Participant" class="mono">0x02d6…70dd</td><td data-l="AP" class="num mono">7,450</td></tr>
+              <tr class="gaprow"><td colspan="3" aria-hidden="true">· · ·</td></tr>
+              <tr class="you"><td data-l="Rank" class="mono">3,186</td><td data-l="Participant" class="mono">0x01e5…C9C1<span class="youchip">YOU</span></td><td data-l="AP" class="num mono">5,350</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ CONVERSION ============ -->
+      <div class="convert">
+        <h2>The $tAMM you earn now is your way into $AMM.</h2>
+        <p>Testnet tAMM earned through Ammora missions — including this Builder Mission — is planned to convert into mainnet $AMM after launch. Conversion planned; final terms are Ammora's.</p>
+        <div class="flow"><span class="pill">$tAMM · Testnet</span><span class="arr">→ conversion planned →</span><span class="pill">$AMM · Mainnet</span></div>
+      </div>
+
+      <footer>
+        <span>Senja Exchange · Built with the Ammora SDK for the Builder Mission · GIWA testnet</span>
+        <span>Leaderboard &amp; vault figures: your Ammora screenshot, 2 Dec 2026</span>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+    <script>
+      "use strict";
+      /* ---------------- data ---------------- */
+      var TOKENS = {
+        ETH:  { sym: "ETH",  name: "Ethereum",        color: "#627eea", glyph: "Ξ" },
+        TAMM: { sym: "tAMM", name: "Ammora (testnet)", color: "#0e9f87", glyph: "A" },
+        USDC: { sym: "USDC", name: "USD Coin (test)",  color: "#2775ca", glyph: "$" }
+      };
+      var balances = { ETH: 4.285, TAMM: 12400, USDC: 8250 };
+      var FEE = 0.003;
+      var pools = {
+        "ETH-TAMM":  { a: "ETH",  b: "TAMM", ra: 1250,    rb: 2500000 },
+        "TAMM-USDC": { a: "TAMM", b: "USDC", ra: 1800000, rb: 900000 },
+        "ETH-USDC":  { a: "ETH",  b: "USDC", ra: 800,     rb: 800000 }
+      };
+      var staked = 18.5;
+
+      /* ---------------- live on-chain config (Ammora V5, GIWA Sepolia) ----------------
+         Verified 2 Dec 2026 against @ammora-protocol/sdk 0.3.9, the GIWA explorer,
+         and live eth_call simulations:
+         - pool 0x1EF9…BCf8: baseToken = tAMM, quoteToken = WETH, feeBps = 100, active
+         - buy  swapPoolExactInNative(pool, minOut, recipient, deadline, referrer) payable — simulated OK
+         - sell swapPoolExactInForNative(pool, tAMM, amountIn, minOut, recipient, deadline, referrer) — live txs OK */
+      var CHAIN_ID = 91342, CHAIN_HEX = "0x164ce";
+      var RPC_URL = "https://sepolia-rpc.giwa.io";
+      var EXPLORER = "https://sepolia-explorer.giwa.io";
+      var ROUTER_ADDR = "0x4FC91b90087288520A7bB4aA7Ab5441bb4E9C496";
+      var POOL_ADDR = "0x1EF92A6a9BB4bBed2b385Dd5E688F88e7965BCf8";
+      var TAMM_ADDR = "0x10B3Cc2fc981277Ada576891CF649D0ABA768B06";
+      var WETH_ADDR = "0x4200000000000000000000000000000000000006";
+      var ZERO_ADDR = "0x0000000000000000000000000000000000000000";
+      var POOL_ABI = [
+        "function quoteExactIn(address tokenIn, uint256 amountIn) view returns (uint256 amountOut)",
+        "function quoteExactOut(address tokenOut, uint256 amountOut) view returns (uint256 amountIn)",
+        "function reserveBase() view returns (uint256)",
+        "function reserveQuote() view returns (uint256)",
+        "function feeBps() view returns (uint256)",
+        "function isActive() view returns (bool)"
+      ];
+      var ROUTER_ABI = [
+        "function swapPoolExactInNative(address pool, uint256 minimumAmountOut, address recipient, uint256 deadline, address referrer) payable returns (uint256 amountOut)",
+        "function swapPoolExactInForNative(address pool, address tokenIn, uint256 amountIn, uint256 minimumNativeOut, address recipient, uint256 deadline, address referrer) returns (uint256 nativeOut)"
+      ];
+      var ERC20_ABI = [
+        "function balanceOf(address owner) view returns (uint256)",
+        "function allowance(address owner, address spender) view returns (uint256)",
+        "function approve(address spender, uint256 amount) returns (bool)"
+      ];
+      var DECIMALS = { ETH: 18, TAMM: 6, USDC: 6 };
+      var DISP_DP = { ETH: 8, TAMM: 6, USDC: 6 };
+      var liveReady = false, liveFeeBps = 100, liveReserves = null;
+      var readProvider = null, poolRead = null, tammRead = null;
+      var browserProvider = null, signer = null, account = null, chainOk = false;
+      var liveBalances = { ETH: null, TAMM: null, USDC: null };
+      var livePlan = null, liveReview = false, liveBusy = false, liveSeq = 0;
+
+      function ethersOk() { return typeof window.ethers !== "undefined"; }
+      function isLivePair() { return (fromTok === "ETH" && toTok === "TAMM") || (fromTok === "TAMM" && toTok === "ETH"); }
+      function liveActive() { return isLivePair() && liveReady; }
+      function tokenAddr(sym) { return sym === "TAMM" ? TAMM_ADDR : WETH_ADDR; }
+      function shortAddr(a) { return a ? a.slice(0, 6) + "…" + a.slice(-4) : "—"; }
+      function trimNum(s, maxDp) {
+        if (s.indexOf(".") < 0) return s;
+        var p = s.split("."), f = p[1].slice(0, maxDp == null ? 6 : maxDp).replace(/0+$/, "");
+        return f ? p[0] + "." + f : p[0];
+      }
+      function fmtUnits(raw, sym) { return trimNum(ethers.formatUnits(raw, DECIMALS[sym]), DISP_DP[sym]); }
+      function parseUnitsSafe(str, sym) {
+        try {
+          var v = String(str).replace(/,/g, "").trim();
+          if (!v) return 0n;
+          return ethers.parseUnits(v, DECIMALS[sym]);
+        } catch (e) { return null; }
+      }
+      function friendlyError(e) {
+        if (!e) return "Unknown error.";
+        if (e.code === "ACTION_REJECTED" || e.code === 4001) return "Rejected in your wallet — nothing was sent.";
+        var m = String(e.shortMessage || e.reason || e.message || e);
+        if (/insufficient funds/i.test(m)) return "Insufficient ETH for the amount plus gas.";
+        if (m.length > 220) m = m.slice(0, 220) + "…";
+        return m;
+      }
+      function ensureRead() {
+        if (!ethersOk()) return false;
+        if (!readProvider) {
+          readProvider = new ethers.JsonRpcProvider(RPC_URL);
+          poolRead = new ethers.Contract(POOL_ADDR, POOL_ABI, readProvider);
+          tammRead = new ethers.Contract(TAMM_ADDR, ERC20_ABI, readProvider);
+        }
+        return true;
+      }
+      function loadPoolState(rerender) {
+        if (!ensureRead()) { liveReady = false; return Promise.resolve(); }
+        return Promise.all([poolRead.reserveBase(), poolRead.reserveQuote(), poolRead.feeBps(), poolRead.isActive()])
+          .then(function (res) {
+            liveReserves = { base: res[0], quote: res[1] };
+            liveFeeBps = Number(res[2]);
+            liveReady = !!res[3];
+            if (rerender) renderPools();
+          })
+          .catch(function () { liveReady = false; });
+      }
+      function refreshLiveBalances() {
+        if (!account || !ensureRead()) return Promise.resolve();
+        return Promise.all([readProvider.getBalance(account), tammRead.balanceOf(account)])
+          .then(function (b) { liveBalances.ETH = b[0]; liveBalances.TAMM = b[1]; })
+          .catch(function () { /* keep last known balances */ });
+      }
+      function updateModeBar() {
+        var mt = $("modeText"), dot = $("modeDot");
+        if (!mt) return;
+        if (isLivePair()) {
+          dot.classList.toggle("off", !liveReady);
+          if (liveReady) mt.innerHTML = "Live on-chain pair — quotes and fills come from the Ammora pool <span class='mono'>0x1EF9…BCf8</span> on GIWA Sepolia, settled through the native router.";
+          else if (ethersOk()) mt.textContent = "The live pool could not be reached, so this pair is showing the local demo for now.";
+          else mt.textContent = "The on-chain trading library did not load, so this pair is showing the local demo for now.";
+        } else {
+          dot.classList.add("off");
+          mt.textContent = "Demo pair — " + fromTok + " / " + toTok + " is simulated locally in your browser. Only ETH ⇄ tAMM trades on-chain.";
+        }
+      }
+      function updateWalletUI() {
+        var chip = $("walletChip"), ws = $("walletStatus");
+        chip.textContent = account ? shortAddr(account) : "Connect wallet";
+        chip.title = account ? "Connected wallet — click to copy the address" : "Connect your wallet to trade on-chain";
+        if (!window.ethereum) ws.textContent = "No Web3 wallet detected in this browser — live quotes still work, but trading needs a wallet (wallet extension or wallet browser).";
+        else if (!account) ws.textContent = "Wallet not connected. Quotes below are live from chain; connect your wallet to trade.";
+        else if (!chainOk) ws.textContent = "Connected to the wrong network — switch to GIWA Sepolia (chain 91342) to trade.";
+        else ws.textContent = "Connected on GIWA Sepolia — swaps settle on-chain in your wallet.";
+        ws.classList.remove("err");
+      }
+      function showWalletError(msg) {
+        var ws = $("walletStatus");
+        ws.textContent = msg; ws.classList.add("err");
+      }
+      function checkChain() {
+        if (!browserProvider) { chainOk = false; return Promise.resolve(); }
+        return browserProvider.getNetwork().then(function (net) { chainOk = Number(net.chainId) === CHAIN_ID; }).catch(function () { chainOk = false; });
+      }
+      function connectWallet() {
+        if (!window.ethereum) { showWalletError("No Web3 wallet detected — install a wallet extension or open this page in a wallet browser, then try again."); return; }
+        if (!ethersOk()) { showWalletError("The on-chain trading library did not load — check your connection and reload."); return; }
+        browserProvider = new ethers.BrowserProvider(window.ethereum);
+        browserProvider.send("eth_requestAccounts", []).then(function () {
+          return browserProvider.getSigner();
+        }).then(function (sg) {
+          signer = sg;
+          return signer.getAddress();
+        }).then(function (addr) {
+          account = addr;
+          return checkChain();
+        }).then(function () {
+          updateWalletUI(); refreshLiveBalances().then(function () { refreshSwap(); });
+        }).catch(function (e) { showWalletError(friendlyError(e)); });
+      }
+      function switchToGiwa() {
+        if (!window.ethereum) return;
+        window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: CHAIN_HEX }] })
+          .catch(function (e) {
+            if (e && e.code === 4902) {
+              return window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: CHAIN_HEX, chainName: "GIWA Sepolia", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: [RPC_URL], blockExplorerUrls: [EXPLORER] }] });
+            }
+            throw e;
+          })
+          .then(function () {
+            browserProvider = new ethers.BrowserProvider(window.ethereum);
+            return browserProvider.getSigner();
+          })
+          .then(function (sg) { signer = sg; return signer.getAddress(); })
+          .then(function (addr) { account = addr; return checkChain(); })
+          .then(function () { updateWalletUI(); refreshLiveBalances().then(function () { refreshSwap(); }); })
+          .catch(function (e) { showWalletError(friendlyError(e)); });
+      }
+
+      function poolFor(x, y) {
+        for (var k in pools) {
+          var p = pools[k];
+          if ((p.a === x && p.b === y) || (p.a === y && p.b === x)) return { key: k, p: p };
+        }
+        return null;
+      }
+      function reservesFor(x, y) {
+        var f = poolFor(x, y); if (!f) return null;
+        return f.p.a === x ? { key: f.key, p: f.p, rin: f.p.ra, rout: f.p.rb }
+                           : { key: f.key, p: f.p, rin: f.p.rb, rout: f.p.ra };
+      }
+      function quoteOut(amtIn, rin, rout) {
+        var inFee = amtIn * (1 - FEE);
+        return (inFee * rout) / (rin + inFee);
+      }
+      function quoteIn(amtOut, rin, rout) {
+        if (amtOut >= rout) return Infinity;
+        return (rin * amtOut) / ((rout - amtOut) * (1 - FEE));
+      }
+      function fmt(n, maxDp) {
+        if (!isFinite(n)) return "—";
+        var dp = maxDp == null ? (n >= 1000 ? 2 : n >= 1 ? 4 : 6) : maxDp;
+        return n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: dp });
+      }
+      function parseAmt(s) {
+        var v = parseFloat(String(s).replace(/,/g, ""));
+        return isNaN(v) || v < 0 ? 0 : v;
+      }
+      function $(id) { return document.getElementById(id); }
+
+      /* ---------------- tabs ---------------- */
+      var tabNames = ["swap", "liq", "stake"];
+      tabNames.forEach(function (name) {
+        $("tab-" + name).addEventListener("click", function () {
+          tabNames.forEach(function (n) {
+            $("tab-" + n).setAttribute("aria-selected", n === name ? "true" : "false");
+            $("panel-" + n).hidden = n !== name;
+          });
+        });
+      });
+
+      /* ---------------- token pickers ---------------- */
+      var fromTok = "ETH", toTok = "TAMM", slippage = 0.5, lastEdited = "from";
+      function disc(sym, size) {
+        var t = TOKENS[sym];
+        return '<span class="tdisc" style="background:' + t.color + (size ? ";width:" + size + "px;height:" + size + "px" : "") + '" aria-hidden="true">' + t.glyph + "</span>";
+      }
+      function renderTokenBtn(btn, sym) {
+        btn.innerHTML = disc(sym) + "<span>" + TOKENS[sym].sym + '</span><span class="caret" aria-hidden="true">▾</span>';
+      }
+      function buildMenu(menu, current, other, onPick) {
+        menu.innerHTML = "";
+        Object.keys(TOKENS).forEach(function (sym) {
+          var b = document.createElement("button");
+          b.type = "button"; b.setAttribute("role", "option");
+          b.setAttribute("aria-selected", sym === current ? "true" : "false");
+          b.innerHTML = disc(sym) + '<span><span class="pname">' + TOKENS[sym].sym + '</span><span class="pfull">' + TOKENS[sym].name + '</span></span><span class="pbal mono">' + fmt(balances[sym]) + "</span>";
+          b.addEventListener("click", function () { onPick(sym); menu.hidden = true; });
+          menu.appendChild(b);
+        });
+      }
+      function wirePicker(btnId, menuId, getSym, setSym) {
+        var btn = $(btnId), menu = $(menuId);
+        btn.addEventListener("click", function () {
+          var open = menu.hidden;
+          $("fromMenu").hidden = true; $("toMenu").hidden = true;
+          $("fromTokenBtn").setAttribute("aria-expanded", "false");
+          $("toTokenBtn").setAttribute("aria-expanded", "false");
+          if (open) { buildMenu(menu, getSym(), null, setSym); menu.hidden = false; btn.setAttribute("aria-expanded", "true"); }
+        });
+      }
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".picker")) {
+          $("fromMenu").hidden = true; $("toMenu").hidden = true;
+        }
+      });
+      wirePicker("fromTokenBtn", "fromMenu", function () { return fromTok; }, function (s) {
+        if (s === toTok) toTok = fromTok;
+        fromTok = s; reviewArmed = false; liveReview = false; $("swapReceipt").hidden = true; refreshSwap();
+      });
+      wirePicker("toTokenBtn", "toMenu", function () { return toTok; }, function (s) {
+        if (s === fromTok) fromTok = toTok;
+        toTok = s; reviewArmed = false; liveReview = false; $("swapReceipt").hidden = true; refreshSwap();
+      });
+
+      /* ---------------- swap ---------------- */
+      function refreshSwap() {
+        updateModeBar();
+        if (liveActive()) refreshLiveQuote();
+        else refreshDemoSwap();
+      }
+      function updateLiveBtn() {
+        var btn = $("swapBtn");
+        if (liveBusy) { btn.disabled = true; return; }
+        if (!window.ethereum) { btn.disabled = true; btn.textContent = "No wallet detected"; return; }
+        if (!account) { btn.disabled = false; btn.textContent = "Connect wallet to swap"; return; }
+        if (!chainOk) { btn.disabled = false; btn.textContent = "Switch to GIWA Sepolia"; return; }
+        if (!livePlan) { btn.disabled = true; btn.textContent = "Enter an amount"; return; }
+        if (liveBalances[fromTok] != null && livePlan.amtInRaw > liveBalances[fromTok]) { btn.disabled = true; btn.textContent = "Insufficient " + fromTok + " balance"; return; }
+        btn.disabled = false;
+        btn.textContent = liveReview ? "Confirm swap in wallet" : "Review swap";
+      }
+      function liveSpot() {
+        if (!liveReserves) return 0;
+        var base = Number(ethers.formatUnits(liveReserves.base, 6));
+        var quote = Number(ethers.formatUnits(liveReserves.quote, 18));
+        if (!base || !quote) return 0;
+        return fromTok === "ETH" ? base / quote : quote / base;
+      }
+      function refreshLiveQuote() {
+        renderTokenBtn($("fromTokenBtn"), fromTok);
+        renderTokenBtn($("toTokenBtn"), toTok);
+        $("fromBal").textContent = liveBalances[fromTok] != null ? fmtUnits(liveBalances[fromTok], fromTok) + " " + fromTok : "—";
+        $("toBal").textContent = liveBalances[toTok] != null ? fmtUnits(liveBalances[toTok], toTok) + " " + toTok : "—";
+        livePlan = null;
+        updateLiveBtn();
+        var details = $("quoteDetails");
+        var seq = ++liveSeq;
+        function rateOnly() {
+          var spot = liveSpot();
+          details.innerHTML = spot ? '<div class="qrow"><span class="k">Rate (live pool)</span><span class="v mono">1 ' + fromTok + " ≈ " + fmt(spot) + " " + toTok + "</span></div>" : "";
+        }
+        function showQuote(amtInRaw, amtOutRaw) {
+          if (seq !== liveSeq) return;
+          var eff = Number(ethers.formatUnits(amtOutRaw, DECIMALS[toTok])) / Number(ethers.formatUnits(amtInRaw, DECIMALS[fromTok]));
+          var spot = liveSpot();
+          var impact = spot ? Math.max(0, (1 - eff / spot) * 100) : 0;
+          var slipBps = BigInt(Math.round(slippage * 100));
+          var minOut = amtOutRaw * (10000n - slipBps) / 10000n;
+          livePlan = { amtInRaw: amtInRaw, amtOutRaw: amtOutRaw, minOutRaw: minOut };
+          details.innerHTML =
+            '<div class="qrow"><span class="k">Rate (live pool)</span><span class="v mono">1 ' + fromTok + " ≈ " + fmt(eff) + " " + toTok + "</span></div>" +
+            '<div class="qrow"><span class="k">Price impact</span><span class="v mono' + (impact > 3 ? " warn" : "") + '">' + impact.toFixed(2) + "%</span></div>" +
+            '<div class="qrow"><span class="k">Minimum received (' + slippage + '% slippage)</span><span class="v mono">' + fmtUnits(minOut, toTok) + " " + toTok + "</span></div>" +
+            '<div class="qrow"><span class="k">Pool fee</span><span class="v mono">' + (liveFeeBps / 100).toFixed(2) + "% · included in quote</span></div>" +
+            '<div class="qrow"><span class="k">Route</span><span class="v mono">' + fromTok + " → " + toTok + " · Ammora pool 0x1EF9…BCf8</span></div>";
+          updateLiveBtn();
+        }
+        function quoteFail() {
+          if (seq !== liveSeq) return;
+          livePlan = null;
+          details.innerHTML = '<div class="qrow"><span class="k">Live quote</span><span class="v warn">Pool quote failed — try again in a moment</span></div>';
+          updateLiveBtn();
+        }
+        if (lastEdited === "from") {
+          var amtIn = parseUnitsSafe($("fromAmt").value, fromTok);
+          if (amtIn === null) { rateOnly(); updateLiveBtn(); return; }
+          if (amtIn === 0n) { $("toAmt").value = ""; rateOnly(); updateLiveBtn(); return; }
+          details.innerHTML = '<div class="qrow"><span class="k">Live quote</span><span class="v mono">Fetching from pool…</span></div>';
+          poolRead.quoteExactIn(tokenAddr(fromTok), amtIn).then(function (out) {
+            if (seq !== liveSeq) return;
+            $("toAmt").value = out > 0n ? fmtUnits(out, toTok) : "";
+            if (out > 0n) showQuote(amtIn, out); else { livePlan = null; rateOnly(); updateLiveBtn(); }
+          }).catch(quoteFail);
+        } else {
+          var amtOut = parseUnitsSafe($("toAmt").value, toTok);
+          if (amtOut === null) { rateOnly(); updateLiveBtn(); return; }
+          if (amtOut === 0n) { $("fromAmt").value = ""; rateOnly(); updateLiveBtn(); return; }
+          details.innerHTML = '<div class="qrow"><span class="k">Live quote</span><span class="v mono">Fetching from pool…</span></div>';
+          poolRead.quoteExactOut(tokenAddr(toTok), amtOut).then(function (inn) {
+            if (seq !== liveSeq) return;
+            $("fromAmt").value = inn > 0n ? fmtUnits(inn, fromTok) : "";
+            if (inn > 0n) showQuote(inn, amtOut); else { livePlan = null; rateOnly(); updateLiveBtn(); }
+          }).catch(quoteFail);
+        }
+      }
+      function refreshDemoSwap() {
+        renderTokenBtn($("fromTokenBtn"), fromTok);
+        renderTokenBtn($("toTokenBtn"), toTok);
+        $("fromBal").textContent = fmt(balances[fromTok]) + " " + fromTok;
+        $("toBal").textContent = fmt(balances[toTok]) + " " + toTok;
+        var r = reservesFor(fromTok, toTok);
+        var details = $("quoteDetails"), btn = $("swapBtn");
+        if (!r) { details.innerHTML = ""; return; }
+        var amtIn, amtOut;
+        if (lastEdited === "from") {
+          amtIn = parseAmt($("fromAmt").value);
+          amtOut = amtIn > 0 ? quoteOut(amtIn, r.rin, r.rout) : 0;
+          $("toAmt").value = amtOut > 0 ? fmt(amtOut) : "";
+        } else {
+          amtOut = parseAmt($("toAmt").value);
+          amtIn = amtOut > 0 ? quoteIn(amtOut, r.rin, r.rout) : 0;
+          $("fromAmt").value = isFinite(amtIn) && amtIn > 0 ? fmt(amtIn) : "";
+        }
+        if (amtIn > 0 && isFinite(amtIn) && amtOut > 0) {
+          var spot = r.rout / r.rin;
+          var eff = amtOut / amtIn;
+          var impact = Math.max(0, (1 - eff / spot) * 100);
+          var minRecv = amtOut * (1 - slippage / 100);
+          var over = amtIn > balances[fromTok];
+          details.innerHTML =
+            '<div class="qrow"><span class="k">Rate</span><span class="v mono">1 ' + fromTok + " ≈ " + fmt(eff) + " " + toTok + "</span></div>" +
+            '<div class="qrow"><span class="k">Price impact</span><span class="v mono' + (impact > 3 ? " warn" : "") + '">' + impact.toFixed(2) + "%</span></div>" +
+            '<div class="qrow"><span class="k">Minimum received (' + slippage + '% slippage)</span><span class="v mono">' + fmt(minRecv) + " " + toTok + "</span></div>" +
+            '<div class="qrow"><span class="k">Pool fee (0.3%)</span><span class="v mono">' + fmt(amtIn * FEE) + " " + fromTok + "</span></div>" +
+            '<div class="qrow"><span class="k">Route</span><span class="v mono">' + fromTok + " → " + toTok + " · Senja pool</span></div>";
+          btn.disabled = over;
+          if (!reviewArmed) btn.textContent = over ? "Insufficient demo balance" : "Review swap";
+        } else {
+          details.innerHTML = '<div class="qrow"><span class="k">Rate</span><span class="v mono">1 ' + fromTok + " ≈ " + fmt(r.rout / r.rin) + " " + toTok + "</span></div>";
+          btn.disabled = false; if (!reviewArmed) btn.textContent = "Review swap";
+        }
+      }
+      $("fromAmt").addEventListener("input", function () { lastEdited = "from"; reviewArmed = false; liveReview = false; $("swapReceipt").hidden = true; refreshSwap(); });
+      $("toAmt").addEventListener("input", function () { lastEdited = "to"; reviewArmed = false; liveReview = false; $("swapReceipt").hidden = true; refreshSwap(); });
+      $("fromMax").addEventListener("click", function () {
+        lastEdited = "from"; reviewArmed = false; liveReview = false; $("swapReceipt").hidden = true;
+        if (liveActive()) {
+          var bal = liveBalances[fromTok];
+          if (bal == null) { refreshSwap(); return; }
+          var v = bal;
+          if (fromTok === "ETH") { var buf = ethers.parseEther("0.0005"); v = bal > buf ? bal - buf : bal; }
+          $("fromAmt").value = fmtUnits(v, fromTok);
+        } else {
+          $("fromAmt").value = balances[fromTok];
+        }
+        refreshSwap();
+      });
+      $("flipBtn").addEventListener("click", function () {
+        var t = fromTok; fromTok = toTok; toTok = t;
+        lastEdited = "from"; reviewArmed = false; liveReview = false; $("swapReceipt").hidden = true; refreshSwap();
+      });
+      document.querySelectorAll(".slipbtn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          slippage = parseFloat(b.getAttribute("data-slip"));
+          reviewArmed = false; liveReview = false;
+          document.querySelectorAll(".slipbtn").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          refreshSwap();
+        });
+      });
+      var reviewArmed = false;
+      $("swapBtn").addEventListener("click", function () {
+        if (liveActive()) { liveSwapClick(); return; }
+        demoSwapClick();
+      });
+      function liveSwapClick() {
+        if (liveBusy) return;
+        if (!account) { connectWallet(); return; }
+        if (!chainOk) { switchToGiwa(); return; }
+        if (!livePlan) return;
+        var rec = $("swapReceipt");
+        if (!liveReview) {
+          liveReview = true;
+          rec.hidden = false; rec.className = "receipt";
+          rec.innerHTML = "<strong>Review your on-chain swap</strong>Pay " + fmtUnits(livePlan.amtInRaw, fromTok) + " " + fromTok + " → receive ≈ " + fmtUnits(livePlan.amtOutRaw, toTok) + " " + toTok + " (min " + fmtUnits(livePlan.minOutRaw, toTok) + " at " + slippage + "% slippage). Pool fee " + (liveFeeBps / 100).toFixed(2) + "% is included in the quote. Nothing is sent until you confirm in your wallet.";
+          updateLiveBtn();
+          return;
+        }
+        executeLiveSwap();
+      }
+      function executeLiveSwap() {
+        var rec = $("swapReceipt"), btn = $("swapBtn");
+        var plan = livePlan, fT = fromTok, tT = toTok;
+        liveBusy = true; updateLiveBtn(); btn.textContent = "Preparing…";
+        var routerWrite = new ethers.Contract(ROUTER_ADDR, ROUTER_ABI, signer);
+        var deadline = Math.floor(Date.now() / 1000) + 600;
+        var chain = Promise.resolve();
+        if (fT === "TAMM") {
+          btn.textContent = "Checking tAMM approval…";
+          chain = tammRead.allowance(account, ROUTER_ADDR).then(function (allowance) {
+            if (allowance >= plan.amtInRaw) return null;
+            btn.textContent = "Approving tAMM — confirm in wallet…";
+            var tammWrite = new ethers.Contract(TAMM_ADDR, ERC20_ABI, signer);
+            return tammWrite.approve(ROUTER_ADDR, plan.amtInRaw).then(function (atx) {
+              rec.hidden = false; rec.className = "receipt";
+              rec.innerHTML = "<strong>Approval sent</strong>Approving exactly " + fmtUnits(plan.amtInRaw, "TAMM") + " tAMM for the Ammora router — <a href=\"" + EXPLORER + "/tx/" + atx.hash + "\" target=\"_blank\" rel=\"noopener\">view tx</a>. Waiting for it to confirm before the swap…";
+              return atx.wait();
+            });
+          });
+        }
+        chain.then(function () {
+          btn.textContent = "Simulating swap…";
+          var data, value;
+          if (fT === "ETH") {
+            data = routerWrite.interface.encodeFunctionData("swapPoolExactInNative", [POOL_ADDR, plan.minOutRaw, account, deadline, ZERO_ADDR]);
+            value = plan.amtInRaw;
+          } else {
+            data = routerWrite.interface.encodeFunctionData("swapPoolExactInForNative", [POOL_ADDR, TAMM_ADDR, plan.amtInRaw, plan.minOutRaw, account, deadline, ZERO_ADDR]);
+            value = 0n;
+          }
+          return readProvider.call({ from: account, to: ROUTER_ADDR, data: data, value: value }).then(function () { return { data: data, value: value }; });
+        }).then(function () {
+          btn.textContent = "Confirm the swap in your wallet…";
+          if (fT === "ETH") return routerWrite.swapPoolExactInNative(POOL_ADDR, plan.minOutRaw, account, deadline, ZERO_ADDR, { value: plan.amtInRaw });
+          return routerWrite.swapPoolExactInForNative(POOL_ADDR, TAMM_ADDR, plan.amtInRaw, plan.minOutRaw, account, deadline, ZERO_ADDR);
+        }).then(function (tx) {
+          rec.hidden = false; rec.className = "receipt";
+          rec.innerHTML = "<strong>Swap sent — waiting for confirmation</strong>Paying " + fmtUnits(plan.amtInRaw, fT) + " " + fT + " → ≈ " + fmtUnits(plan.amtOutRaw, tT) + " " + tT + ". <a href=\"" + EXPLORER + "/tx/" + tx.hash + "\" target=\"_blank\" rel=\"noopener\">View on GIWA explorer</a>";
+          btn.textContent = "Waiting for confirmation…";
+          return tx.wait().then(function (rcpt) { return { tx: tx, rcpt: rcpt }; });
+        }).then(function (done) {
+          if (!done.rcpt || done.rcpt.status === 0) throw new Error("The transaction reverted on-chain.");
+          rec.hidden = false; rec.className = "receipt";
+          rec.innerHTML = "<strong>Swap confirmed on-chain ✓</strong>" + fmtUnits(plan.amtInRaw, fT) + " " + fT + " → " + fmtUnits(plan.amtOutRaw, tT) + " " + tT + " (minimum " + fmtUnits(plan.minOutRaw, tT) + "). <a href=\"" + EXPLORER + "/tx/" + done.tx.hash + "\" target=\"_blank\" rel=\"noopener\">View on GIWA explorer</a>";
+          liveReview = false; liveBusy = false;
+          refreshLiveBalances().then(function () { return loadPoolState(true); }).then(function () { refreshSwap(); });
+        }).catch(function (e) {
+          rec.hidden = false; rec.className = "receipt err";
+          rec.innerHTML = "<strong>Swap didn't go through</strong>" + friendlyError(e);
+          liveReview = false; liveBusy = false;
+          refreshSwap();
+        });
+      }
+      function demoSwapClick() {
+        var r = reservesFor(fromTok, toTok); if (!r) return;
+        var amtIn = parseAmt($("fromAmt").value);
+        var amtOut = amtIn > 0 ? quoteOut(amtIn, r.rin, r.rout) : 0;
+        if (!(amtIn > 0 && amtOut > 0)) return;
+        var rec = $("swapReceipt");
+        if (!reviewArmed) {
+          reviewArmed = true;
+          rec.hidden = false;
+          rec.innerHTML = "<strong>Review your swap</strong>Pay " + fmt(amtIn) + " " + fromTok + " → receive ≈ " + fmt(amtOut) + " " + toTok + " (min " + fmt(amtOut * (1 - slippage / 100)) + " at " + slippage + "% slippage). Press again to fill the demo swap.";
+          $("swapBtn").textContent = "Confirm demo swap";
+          return;
+        }
+        reviewArmed = false;
+        balances[fromTok] -= amtIn; balances[toTok] += amtOut;
+        if (r.p.a === fromTok) { r.p.ra += amtIn; r.p.rb -= amtOut; } else { r.p.rb += amtIn; r.p.ra -= amtOut; }
+        rec.hidden = false;
+        rec.innerHTML = "<strong>Demo swap filled ✓</strong>" + fmt(amtIn) + " " + fromTok + " → " + fmt(amtOut) + " " + toTok + ". Pool reserves and demo balances updated — quote again to see the price move. This pair is a demo: no transaction was sent.";
+        $("swapBtn").textContent = "Review swap";
+        lastEdited = "from"; refreshSwap(); renderPools(); refreshLiq();
+      }
+
+      /* ---------------- pools table ---------------- */
+      function renderPools() {
+        var tb = document.querySelector("#poolTable tbody");
+        tb.innerHTML = "";
+        Object.keys(pools).forEach(function (k) {
+          var p = pools[k];
+          var ra = p.ra, rb = p.rb, feeTxt = "0.3%", modeTag = ' <span style="color:var(--muted);font-size:.75rem;font-weight:700">DEMO</span>';
+          if (k === "ETH-TAMM" && liveReserves) {
+            ra = Number(ethers.formatUnits(liveReserves.quote, 18));
+            rb = Number(ethers.formatUnits(liveReserves.base, 6));
+            feeTxt = (liveFeeBps / 100).toFixed(2) + "%";
+            modeTag = ' <span class="tag" style="min-height:1.3rem;padding:.1rem .45rem">Live</span>';
+          }
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            '<td class="paircell" data-l="Pool">' + disc(p.a, 26) + disc(p.b, 26).replace('class="tdisc"', 'class="tdisc second"') + "<span>" + p.a + " / " + p.b + "</span>" + modeTag + "</td>" +
+            '<td class="num mono" data-l="Reserve A">' + fmt(ra) + " " + p.a + "</td>" +
+            '<td class="num mono" data-l="Reserve B">' + fmt(rb) + " " + p.b + "</td>" +
+            '<td class="num mono" data-l="Spot rate">1 ' + p.a + " = " + fmt(rb / ra) + " " + p.b + "</td>" +
+            '<td class="num mono" data-l="Fee">' + feeTxt + "</td>";
+          tb.appendChild(tr);
+        });
+      }
+
+      /* ---------------- liquidity ---------------- */
+      function refreshLiq() {
+        var p = pools[$("liqPair").value];
+        $("liqLabelA").textContent = "Deposit " + p.a;
+        $("liqLabelB").textContent = "Deposit " + p.b + " (matched at pool ratio)";
+        $("liqSymA").textContent = p.a; $("liqSymB").textContent = p.b;
+        var a = parseAmt($("liqAmtA").value);
+        var b = a > 0 ? a * (p.rb / p.ra) : 0;
+        $("liqAmtB").value = b > 0 ? fmt(b) : "";
+        var totalLP = Math.sqrt(p.ra * p.rb);
+        var share = a > 0 ? a / (p.ra + a) : 0;
+        var lp = a > 0 ? (a / p.ra) * totalLP : 0;
+        $("liqShare").textContent = a > 0 ? (share * 100).toFixed(3) + "%" : "—";
+        $("liqLP").textContent = a > 0 ? fmt(lp) + " LP" : "—";
+        $("liqRate").textContent = "1 " + p.a + " = " + fmt(p.rb / p.ra) + " " + p.b;
+      }
+      $("liqPair").addEventListener("change", refreshLiq);
+      $("liqAmtA").addEventListener("input", refreshLiq);
+      $("liqAmtB").addEventListener("input", function () {
+        var p = pools[$("liqPair").value];
+        var b = parseAmt($("liqAmtB").value);
+        $("liqAmtA").value = b > 0 ? fmt(b * (p.ra / p.rb)) : "";
+        refreshLiqFromA();
+      });
+      function refreshLiqFromA() {
+        var p = pools[$("liqPair").value];
+        var a = parseAmt($("liqAmtA").value);
+        var totalLP = Math.sqrt(p.ra * p.rb);
+        var share = a > 0 ? a / (p.ra + a) : 0;
+        var lp = a > 0 ? (a / p.ra) * totalLP : 0;
+        $("liqShare").textContent = a > 0 ? (share * 100).toFixed(3) + "%" : "—";
+        $("liqLP").textContent = a > 0 ? fmt(lp) + " LP" : "—";
+        $("liqRate").textContent = "1 " + p.a + " = " + fmt(p.rb / p.ra) + " " + p.b;
+      }
+      $("liqBtn").addEventListener("click", function () {
+        var p = pools[$("liqPair").value];
+        var a = parseAmt($("liqAmtA").value), b = parseAmt($("liqAmtB").value);
+        if (!(a > 0 && b > 0)) return;
+        p.ra += a; p.rb += b;
+        var rec = $("liqReceipt");
+        rec.hidden = false;
+        rec.innerHTML = "<strong>Demo liquidity added ✓</strong>" + fmt(a) + " " + p.a + " + " + fmt(b) + " " + p.b + " deposited. Pool reserves updated in the table below.";
+        renderPools(); refreshLiq(); refreshSwap();
+      });
+
+      /* ---------------- stake ---------------- */
+      function refreshStake() {
+        $("stakeBal").textContent = fmt(balances.TAMM) + " tAMM";
+        var a = parseAmt($("stakeAmt").value);
+        $("stakeTotal").textContent = fmt(staked + a) + " tAMM";
+        $("stakedNow").textContent = fmt(staked) + " tAMM";
+      }
+      $("stakeAmt").addEventListener("input", refreshStake);
+      $("stakeMax").addEventListener("click", function () { $("stakeAmt").value = balances.TAMM; refreshStake(); });
+      $("stakeBtn").addEventListener("click", function () {
+        var a = parseAmt($("stakeAmt").value);
+        if (!(a > 0) || a > balances.TAMM) return;
+        balances.TAMM -= a; staked += a;
+        $("stakeAmt").value = "";
+        var rec = $("stakeReceipt");
+        rec.hidden = false;
+        rec.innerHTML = "<strong>Demo stake placed ✓</strong>" + fmt(a) + " tAMM added. New demo total staked: " + fmt(staked) + " tAMM. Your real Ammora position stays 18.5 tAMM until you stake in the app.";
+        refreshStake(); refreshSwap();
+      });
+
+      /* ---------------- mission helpers ---------------- */
+      function copyText(text, msgEl) {
+        function done() { msgEl.textContent = "Copied ✓"; setTimeout(function () { msgEl.textContent = ""; }, 2600); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else fallback();
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { msgEl.textContent = "Select the text and copy manually"; }
+          document.body.removeChild(ta);
+        }
+      }
+      $("copyPost").addEventListener("click", function () { copyText($("postText").value, $("copyPostMsg")); });
+      $("copySubmit").addEventListener("click", function () { copyText($("submitText").value, $("copySubmitMsg")); });
+      $("postOnX").addEventListener("click", function () {
+        this.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent($("postText").value);
+      });
+      $("walletChip").addEventListener("click", function () {
+        if (!account) { connectWallet(); return; }
+        var chip = this;
+        copyText(account, $("copyPostMsg"));
+        chip.textContent = "Address copied";
+        setTimeout(function () { chip.textContent = shortAddr(account); }, 2000);
+      });
+      if (window.ethereum && window.ethereum.on) {
+        window.ethereum.on("accountsChanged", function (accs) {
+          account = accs && accs.length ? accs[0] : null;
+          if (account && window.ethers) {
+            browserProvider = new ethers.BrowserProvider(window.ethereum);
+            browserProvider.getSigner().then(function (sg) { signer = sg; return checkChain(); }).then(function () {
+              updateWalletUI(); refreshLiveBalances().then(function () { refreshSwap(); });
+            }).catch(function () { updateWalletUI(); refreshSwap(); });
+          } else {
+            signer = null; liveBalances.ETH = null; liveBalances.TAMM = null;
+            updateWalletUI(); refreshSwap();
+          }
+        });
+        window.ethereum.on("chainChanged", function () {
+          if (window.ethers) {
+            browserProvider = new ethers.BrowserProvider(window.ethereum);
+            checkChain().then(function () {
+              updateWalletUI();
+              if (account) refreshLiveBalances().then(function () { refreshSwap(); }); else refreshSwap();
+            });
+          }
+        });
+      }
+
+      /* ---------------- init ---------------- */
+      updateWalletUI();
+      refreshSwap(); renderPools(); refreshLiq(); refreshStake();
+      loadPoolState(true).then(function () { updateModeBar(); refreshSwap(); });
+      setInterval(function () {
+        if (document.hidden || liveBusy) return;
+        loadPoolState(true).then(function () {
+          if (account) return refreshLiveBalances();
+        }).then(function () {
+          if (!liveReview) refreshSwap(); else updateModeBar();
+        });
+      }, 20000);
+      requestAnimationFrame(function () {
+        $("apMeter").style.width = (5350 / 7450 * 100).toFixed(1) + "%";
+        $("vaultMeter").style.width = (4438.8 / 8000 * 100).toFixed(1) + "%";
+      });
+    </script>
+  </body>
+</html>
